@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedro's Super Machine</title>
+</head>
+
+<style>
+
+    body
+    {
+        background-color: black;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+    }
+
+    #container
+    {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #div_principal
+    {
+        width: 700px;
+        padding: 25px;
+        background-color: white;
+        color: black;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        text-align: center;
+        box-shadow: 10px 10px 5px grey;
+        border-radius: 25px;
+    }
+
+    #titulo_principal
+    {
+        color: white;
+        font-family: monospace;
+        text-align: center;
+        font-size: 100px;
+
+    }
+
+    #subtitulos
+    {
+        font-family: monospace;
+        color: white;
+        text-align: center;
+        font-size: 20px;
+    }
+
+    input, select, button
+    {
+        font-family: monospace;
+        color: black;
+        font-size: 40;
+        width: 190px;
+        height: 40px;
+    }
+
+    #id_decimal, #id_octal, #id_binario, #id_hexadecimal
+    {
+        font-family: monospace;
+        font-size: 40px;
+    }
+
+</style>
+
+<body>
+
+    <p id="subtitulos" aria-placeholder="Em desenvolvimento">Sobre nós | Fale Conosco | Saiba mais</p>
+
+    <br><br>
+
+    <h1 id="titulo_principal">Revolucione o método de</h1>
+    <h1 id="titulo_principal">Conversão de bases</h1>
+    <h1 id="subtitulos">↓</h1>
+
+    <br><br>
+
+    <h2 id="subtitulos">Ferramenta intuitiva e gratuita! Teste abaixo.</h2>
+
+    <br><br>
+
+    <div id="container">
+        <div id="div_principal">
+
+            <h1 id="titulo_principal" style="font-size: 50px; color: black;">Pedro's Super Machine_</h1> 
+            <h3>Digite um número e veja a magia acontecer!</h3>
+
+            <br>
+
+            <input type="text" id="id_numero" placeholder="Digite um número">
+
+            <select id="id_base">
+                <option value="decimal">Decimal</option>
+                <option value="octal">Octal</option>
+                <option value="binario">Binário</option>
+                <option value="hexadecimal">Hexadecimal</option>
+            </select>
+
+            <br><br><br>
+
+            <button onclick="analisar()">RESULTADOS</button>
+
+            <br><br>
+
+            <div id="div_resultado"></div>
+
+        </div>
+    </div>
+
+    <br><br><br><br>
+
+    <p id="subtitulos">© Pedro Costa Pereira | <a id="subtitulos" href="https://www.linkedin.com/in/pedrocosta6/">Open Linkedln</a></p>
+
+</body>
+
+</html>
+
+<script>
+
+    function analisar()
+    {
+
+        let mensagem = `
+                        <h1 id="subtitulos" style="color: black;">↓</h1>
+
+                        <h3 id="id_decimal">0</h3>
+                        <h3>Decimal</h3>
+
+                        <br>
+
+                        <h3 id="id_octal">0</h3>
+                        <h3>Octal</h3>
+
+                        <br>
+
+                        <h3 id="id_binario">0</h3>
+                        <h3>Binário</h3>
+
+                        <br>
+
+                        <h3 id="id_hexadecimal">0</h3>
+                        <h3>Hexadecimal</h3>
+        `;
+
+        let valor = id_numero.value.toUpperCase();
+        let base = id_base.value;
+
+        let decimal = 0;
+
+        if (valor == "")
+        {
+            alert("Digite um número antes de prosseguir!");
+        }
+
+        else if (valor > "F")
+        {
+            alert("Digite letras que venham antes da letra F");
+        }
+
+        else
+        {
+            div_resultado.innerHTML = mensagem;
+
+            if (base == "decimal")
+            {
+                decimal = parseInt(valor, 10);
+            }
+
+            else if (base == "octal")
+            {
+                decimal = parseInt(valor, 8);
+            }
+
+            else if (base == "binario")
+            {
+                decimal = parseInt(valor, 2);
+            }
+
+            else if (base == "hexadecimal")
+            {
+                decimal = parseInt(valor, 16);
+            }
+
+            if (isNaN(decimal))
+            {
+                alert("Valor inválido para a base selecionada!");
+            }
+
+            id_decimal.innerHTML = decimal.toString(10);
+            id_octal.innerHTML = decimal.toString(8);
+            id_binario.innerHTML = decimal.toString(2);
+            id_hexadecimal.innerHTML = decimal.toString(16).toUpperCase();
+        }
+
+    }
+
+</script>
